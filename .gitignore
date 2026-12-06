@@ -1,0 +1,37 @@
+
+# Virtual environment
+.venv/
+venv/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Generated data
+data/raw/*
+data/processed/*
+data/corpus/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+!data/corpus/.gitkeep
+
+# Experiment outputs
+runs/
+cache/

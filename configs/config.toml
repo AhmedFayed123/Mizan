@@ -1,0 +1,13 @@
+
+[project]
+name = "Mizan"
+version = "0.1.0"
+seed = 42
+
+[data]
+raw_dir = "data/raw"
+processed_dir = "data/processed"
+corpus_dir = "data/corpus"
+
+[retrieval]
+top_k = 10
