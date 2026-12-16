@@ -11,3 +11,17 @@ corpus_dir = "data/corpus"
 
 [retrieval]
 top_k = 10
+
+[dense_retrieval]
+model_name = "intfloat/multilingual-e5-base"
+normalization = "basic"
+document_batch_size = 32
+query_batch_size = 64
+device = "cpu"
+cache_enabled = true
+cache_dir = "cache/dense"
+
+[hybrid_retrieval]
+rrf_constant = 60
+bm25_candidate_depth = 100
+dense_candidate_depth = 100

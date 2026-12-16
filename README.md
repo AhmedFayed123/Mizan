@@ -27,6 +27,33 @@ and simple AI agents.
 - `tests/`: Automated tests.
 - `runs/`: Experiment outputs.
 
+## Retrieval baselines
+
+Run the BM25 tune evaluation with:
+
+```powershell
+python scripts/run_bm25.py
+```
+
+Run Dense E5 with:
+
+```powershell
+python scripts/run_dense.py
+```
+
+Dense Retrieval uses `intfloat/multilingual-e5-base` on CPU by default.
+Document embeddings are cached under `cache/dense/` and reused when the
+corpus and model configuration match.
+
+Run the BM25 + Dense E5 Reciprocal Rank Fusion evaluation with:
+
+```powershell
+python scripts/run_hybrid.py
+```
+
+The Hybrid tune evaluation uses RRF constant 60 and candidate depths of
+100 for each retriever. Evaluation outputs are written under `runs/`.
+
 ## Status
 
 Under development.
