@@ -111,9 +111,22 @@ The processed dataset passed automated integrity validation:
 
 ## 9. Licensing
 
-Refer to the original Hugging Face dataset card and its license information before redistribution or commercial use.
+The upstream Hugging Face dataset card declares **Apache-2.0**. The original
+TyDi QA release also publishes its dataset and evaluation code under Apache-2.0.
+The Mizan repository's MIT license applies to project code and documentation;
+it does not replace the dataset's upstream terms or the separate licenses of
+pretrained models. The raw and processed dataset files are excluded from Git.
 
-The dataset license has not yet been independently verified for this project.
+The configured Dense E5 model declares MIT, and the optional BGE multilingual
+reranker declares Apache-2.0. Review each upstream model card before
+redistributing model weights.
+
+Sources:
+
+- [Arabic TyDi QA dataset card](https://huggingface.co/datasets/asas-ai/tydiqa-ar-secondary_task)
+- [Original Google Research TyDi QA repository](https://github.com/google-research-datasets/tydiqa)
+- [Multilingual E5 model card](https://huggingface.co/intfloat/multilingual-e5-base)
+- [BGE reranker model card](https://huggingface.co/BAAI/bge-reranker-v2-m3)
 
 ## 10. Reproducibility
 
@@ -126,4 +139,4 @@ The dataset license has not yet been independently verified for this project.
 ---
 
 **Maintained by:** Mizan Project  
-**Status:** Initial dataset preparation completed.
+**Status:** Dataset preparation and integrity validation completed.

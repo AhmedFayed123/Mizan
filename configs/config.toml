@@ -25,3 +25,33 @@ cache_dir = "cache/dense"
 rrf_constant = 60
 bm25_candidate_depth = 100
 dense_candidate_depth = 100
+
+[reranker]
+model_name = "BAAI/bge-reranker-v2-m3"
+device = "cpu"
+candidate_depth = 50
+batch_size = 16
+evaluation_query_limit = 200
+
+[rag]
+llm_provider = "gemini"
+model_name = "gemini-3.5-flash-lite"
+api_key_env_var = "GEMINI_API_KEY"
+retrieval_top_k = 5
+temperature = 0.0
+max_output_tokens = 512
+
+[rag_evaluation]
+answerable_sample_size = 50
+judge_model_name = "gemini-3.5-flash-lite"
+
+[agent]
+default_k = 5
+max_k = 10
+max_steps = 6
+token_budget = 8000
+
+[agent_evaluation]
+compound_sample_size = 200
+control_sample_size = 100
+max_question_jaccard = 0.3

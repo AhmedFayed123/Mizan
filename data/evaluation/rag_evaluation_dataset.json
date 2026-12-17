@@ -1,0 +1,14 @@
+{
+  "seed": 42,
+  "answerable_sample_size": 50,
+  "unanswerable_case_count": 10,
+  "answerable_selection_method": "Filter queries to split=test with non-empty answers and matching positive qrels; sort by qid; sample without replacement using random.Random(seed).sample.",
+  "unanswerable_selection_method": "Use the ten documented current-fact questions in the dataset preparation script; review each question's top three cached Dense E5 corpus results for absence of the requested current fact.",
+  "source_files_sha256": {
+    "queries.jsonl": "155ed48ac20c3f3a43be128f26a682f400d4faddf52d5a40b5f2a3bc11cb3d9e",
+    "qrels.tsv": "e2f09481af4a8a9227ccdf7b2868b19c1e0f7466e53cd529bde970913805eded",
+    "corpus.jsonl": "f52ff1d2faa37f483421e123a4fc585ad0b8b904ccb7b7d655f382361e854c5e"
+  },
+  "answerable_cases_file": "rag_answerable_test.jsonl",
+  "unanswerable_cases_file": "rag_unanswerable_test.jsonl"
+}

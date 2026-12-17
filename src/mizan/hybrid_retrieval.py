@@ -1,4 +1,5 @@
 from collections.abc import Sequence
+import math
 from typing import Any
 
 
@@ -44,6 +45,76 @@ def reciprocal_rank_fusion(
         )
     ]
     return ranked_results if top_k is None else ranked_results[:top_k]
+
+
+def weighted_score_fusion(
+    rankings: Sequence[Sequence[dict]],
+    weights: Sequence[float],
+    top_k: int | None = None,
+) -> list[dict]:
+    """Fuse retrieval scores after per-query z-score normalization.
+
+    A document missing from one candidate list receives zero for that
+    retriever, the mean normalized score. This keeps candidate absence from
+    being treated as an extreme negative score.
+    """
+    if len(rankings) != len(weights) or not rankings:
+        raise ValueError("rankings and weights must have equal non-zero length")
+    if any(
+        not isinstance(weight, (int, float))
+        or isinstance(weight, bool)
+        or not math.isfinite(weight)
+        or weight < 0
+        for weight in weights
+    ) or not math.isclose(sum(weights), 1.0, abs_tol=1e-9):
+        raise ValueError("weights must be finite, non-negative, and sum to 1")
+    if top_k is not None and (
+        not isinstance(top_k, int) or isinstance(top_k, bool) or top_k <= 0
+    ):
+        raise ValueError("top_k must be a positive integer")
+
+    normalized_by_retriever: list[dict[str, float]] = []
+    all_doc_ids: set[str] = set()
+    for ranking in rankings:
+        raw_scores: dict[str, float] = {}
+        for result in ranking:
+            doc_id = result.get("doc_id")
+            score = result.get("score")
+            if not isinstance(doc_id, str) or not doc_id:
+                raise ValueError("Each ranked document must have a doc_id")
+            if (
+                not isinstance(score, (int, float))
+                or isinstance(score, bool)
+                or not math.isfinite(score)
+            ):
+                raise ValueError("Each ranked document must have a finite score")
+            raw_scores[doc_id] = float(score)
+        all_doc_ids.update(raw_scores)
+        if not raw_scores:
+            normalized_by_retriever.append({})
+            continue
+        mean = sum(raw_scores.values()) / len(raw_scores)
+        variance = (
+            sum((score - mean) ** 2 for score in raw_scores.values())
+            / len(raw_scores)
+        )
+        scale = math.sqrt(variance)
+        normalized_by_retriever.append(
+            {
+                doc_id: (score - mean) / scale if scale else 0.0
+                for doc_id, score in raw_scores.items()
+            }
+        )
+
+    combined = []
+    for doc_id in all_doc_ids:
+        score = sum(
+            weight * normalized.get(doc_id, 0.0)
+            for weight, normalized in zip(weights, normalized_by_retriever)
+        )
+        combined.append({"doc_id": doc_id, "score": score})
+    combined.sort(key=lambda item: (-item["score"], item["doc_id"]))
+    return combined if top_k is None else combined[:top_k]
 
 
 class HybridRetriever:

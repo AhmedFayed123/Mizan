@@ -1,0 +1,13 @@
+{
+  "seed": 42,
+  "source_split": "test",
+  "source_queries_sha256": "155ed48ac20c3f3a43be128f26a682f400d4faddf52d5a40b5f2a3bc11cb3d9e",
+  "compound_count": 200,
+  "simple_control_count": 100,
+  "pair_constraints": [
+    "component gold document IDs are disjoint",
+    "question token Jaccard <= 0.3"
+  ],
+  "compound_file": "compound_test.jsonl",
+  "control_file": "simple_control_test.jsonl"
+}
